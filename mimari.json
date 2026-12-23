@@ -1,0 +1,142 @@
+{
+  "proje": "Regal Estate",
+  "erisim_tarihi": "2026-12-23",
+  "bilesenler": [
+    {
+      "id": "lb",
+      "ad": "Yük dengeleyici",
+      "ulke": "TR",
+      "kisisel_veri": false,
+      "konum": [0, 3],
+      "urunler": {
+        "AWS": {
+          "ad": "Application Load Balancer",
+          "kaynak": "https://aws.amazon.com/elasticloadbalancing/application-load-balancer/"
+        },
+        "Azure": {
+          "ad": "Azure Application Gateway",
+          "kaynak": "https://azure.microsoft.com/en-us/products/application-gateway/"
+        },
+        "Google": {
+          "ad": "Cloud Load Balancing",
+          "kaynak": "https://cloud.google.com/load-balancing"
+        }
+      }
+    },
+    {
+      "id": "web1",
+      "ad": "Web 1",
+      "ulke": "TR",
+      "kisisel_veri": false,
+      "konum": [-4, 0],
+      "urunler": {
+        "AWS": {
+          "ad": "Amazon EC2",
+          "kaynak": "https://aws.amazon.com/ec2/"
+        },
+        "Azure": {
+          "ad": "Azure Virtual Machines",
+          "kaynak": "https://azure.microsoft.com/en-us/products/virtual-machines/"
+        },
+        "Google": {
+          "ad": "Compute Engine",
+          "kaynak": "https://cloud.google.com/compute"
+        }
+      }
+    },
+    {
+      "id": "web2",
+      "ad": "Web 2",
+      "ulke": "TR",
+      "kisisel_veri": false,
+      "konum": [4, 0],
+      "urunler": {
+        "AWS": {
+          "ad": "Amazon EC2",
+          "kaynak": "https://aws.amazon.com/ec2/"
+        },
+        "Azure": {
+          "ad": "Azure Virtual Machines",
+          "kaynak": "https://azure.microsoft.com/en-us/products/virtual-machines/"
+        },
+        "Google": {
+          "ad": "Compute Engine",
+          "kaynak": "https://cloud.google.com/compute"
+        }
+      }
+    },
+    {
+      "id": "db",
+      "ad": "Veritabanı",
+      "ulke": "TR",
+      "kisisel_veri": true,
+      "konum": [0, 1],
+      "urunler": {
+        "AWS": {
+          "ad": "Amazon RDS for PostgreSQL",
+          "kaynak": "https://aws.amazon.com/rds/postgresql/"
+        },
+        "Azure": {
+          "ad": "Azure Database for PostgreSQL",
+          "kaynak": "https://azure.microsoft.com/en-us/products/postgresql/"
+        },
+        "Google": {
+          "ad": "Cloud SQL for PostgreSQL",
+          "kaynak": "https://cloud.google.com/sql/postgresql"
+        }
+      }
+    },
+    {
+      "id": "foto",
+      "ad": "Fotoğraf deposu",
+      "ulke": "DE",
+      "kisisel_veri": true,
+      "konum": [0, -1],
+      "urunler": {
+        "AWS": {
+          "ad": "Amazon S3",
+          "kaynak": "https://aws.amazon.com/s3/"
+        },
+        "Azure": {
+          "ad": "Azure Blob Storage",
+          "kaynak": "https://azure.microsoft.com/en-us/products/storage/blobs/"
+        },
+        "Google": {
+          "ad": "Cloud Storage",
+          "kaynak": "https://cloud.google.com/storage"
+        }
+      }
+    },
+    {
+      "id": "yz",
+      "ad": "Görsel analizi",
+      "ulke": "DE",
+      "kisisel_veri": false,
+      "konum": [0, -3],
+      "urunler": {
+        "AWS": {
+          "ad": "Amazon Rekognition",
+          "kaynak": "https://aws.amazon.com/rekognition/"
+        },
+        "Azure": {
+          "ad": "Azure AI Vision",
+          "kaynak": "https://azure.microsoft.com/en-us/products/ai-services/ai-vision/"
+        },
+        "Google": {
+          "ad": "Cloud Vision API",
+          "kaynak": "https://cloud.google.com/vision"
+        }
+      }
+    }
+  ],
+  "baglantilar": [
+    ["lb", "web1"],
+    ["lb", "web2"],
+    ["web1", "db"],
+    ["web2", "db"],
+    ["web1", "foto"],
+    ["web2", "foto"],
+    ["web1", "yz"]
+  ],
+  "ek_baglanti": ["web2", "yz"]
+}
