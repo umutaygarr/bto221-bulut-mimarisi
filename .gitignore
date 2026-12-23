@@ -1,0 +1,14 @@
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.mplcache/
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
