@@ -1,0 +1,1 @@
+Web 1 çıkarıldığında kalan bileşenler 2 gruba ayrılıyor (Veritabanı, Fotoğraf deposu, Yük dengeleyici, Web 2 / Görsel analizi). Web 2 ile Görsel analizi arasındaki bağlantı ikinci yapıda eklendi. İkinci yapıda kesme noktası sayısı 0. Bağlantıların korunması hizmetin kesintisiz çalışacağını garanti etmez.

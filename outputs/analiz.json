@@ -1,0 +1,32 @@
+{
+  "ilk": {
+    "bilesen_sayisi": 6,
+    "baglanti_sayisi": 7,
+    "kesme_noktalari": [
+      "web1"
+    ],
+    "silinince_kalan_gruplar": {
+      "web1": [
+        [
+          "db",
+          "foto",
+          "lb",
+          "web2"
+        ],
+        [
+          "yz"
+        ]
+      ]
+    }
+  },
+  "ikinci": {
+    "bilesen_sayisi": 6,
+    "baglanti_sayisi": 8,
+    "kesme_noktalari": [],
+    "silinince_kalan_gruplar": {}
+  },
+  "ek_baglanti": [
+    "web2",
+    "yz"
+  ]
+}
