@@ -42,6 +42,16 @@ class MimariTesti(unittest.TestCase):
                     bulunan.append(kod)
             self.assertEqual(sorted(bulunan), main.analiz(graf)["kesme_noktalari"])
 
+    def test_iki_web_sunucusu_ayni_anda_kaldirilirsa(self):
+        ilk, ikinci = main.karsilastir(self.veri)
+        for ad, graf in [("ilk", ilk), ("ikinci", ikinci)]:
+            with self.subTest(yapi=ad):
+                deneme = graf.copy()
+                deneme.remove_nodes_from(["web1", "web2"])
+                gruplar = list(nx.connected_components(deneme))
+                self.assertCountEqual(gruplar, [{"lb"}, {"db"}, {"foto"}, {"yz"}])
+                self.assertEqual(deneme.number_of_edges(), 0)
+
     def test_farkli_baglanti(self):
         self.veri["ek_baglanti"] = ["web1", "web2"]
         ilk, son = main.karsilastir(self.veri)

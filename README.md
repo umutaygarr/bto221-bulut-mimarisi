@@ -55,11 +55,21 @@ Kurulu bir ortamda yalnızca üçüncü komut yeterli. macOS ve Linux'ta ortamı
 
 `mimari.json` içindeki `"ek_baglanti": ["web2", "yz"]` değerini geçici olarak `["web1", "web2"]` yapın. Programı yeniden çalıştırın. İki web sunucusu birbirine bağlansa da görsel analizi servisinin tek komşusu hâlâ Web 1'dir. Bu nedenle sekiz bağlantılı yeni yapıda bir kesme noktası kalır. Denemeden sonra özgün çifti geri yazıp kodu yeniden çalıştırın.
 
+## Sınırlılık deneyi: İki web sunucusu da durursa ne olur?
+
+Her iki grafın birer kopyasından Web 1 ve Web 2'yi birlikte çıkardım. İki yapıda da yük dengeleyici, veritabanı, fotoğraf deposu ve görsel analizi servisi tek başına kaldı. **Dört ayrı grup ve sıfır bağlantı** gözledim. Çünkü her bağlantının en az bir ucu bir web sunucusuydu. Ek bağlantı, Web 1 durduğunda işe yarıyor ama iki sunucu da durduğunda bu yol da kayboluyor.
+
+Bu deneyi tek başına çalıştırmak için PowerShell'de şu komutu kullanın.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v -k iki_web_sunucusu
+```
+
 ## Sınırlılıklar
 
 - Yönsüz kenar yalnızca komşuluk gösterir. İstek yönü, erişim izinleri ve trafik kuralları modellenmez.
 - Graf bağlı kalabilir ama tek veritabanı çalışmazsa kullanıcılar ilanları okuyamayabilir. Kesme noktası hesabı işlevsel bağımlılıkların tamamını ölçmez.
-- Tek seferde bir bileşen çıkarılır. İki sunucunun aynı anda kaybı, bölge kesintileri ve kapasite sınırları incelenmez.
+- Ana program tek bileşen arızalarını inceler. Ek test yalnızca iki web sunucusunun birlikte kaybını sınar. Diğer çoklu arızalar, bölge kesintileri ve kapasite sınırları kapsam dışındadır.
 - Ülke ve saklama bayrağı kişisel veriyle ilgili bütün süreçleri kapsamaz. Bu kontrol hukuki uygunluk kararı vermez.
 - Görsel yerleşim JSON'daki sabit konumlara bağlıdır. Yeni bileşen eklenirse okunaklı bir konum da seçilmelidir.
 
